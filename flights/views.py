@@ -5,12 +5,13 @@ from django.views.decorators.http import require_POST
 from .models import Passenger
 from .forms import PassengerForm
 
-
+#Main dashboard with ORM parameterized search preventing SQL injection
 @login_required
 def dashboard(request):
     search_query = request.GET.get('q', '').strip()
     
     if search_query:
+        #Parameterized query using Django ORM
         passengers = Passenger.objects.select_related('flight').filter(
             full_name__icontains=search_query
         )
