@@ -8,7 +8,7 @@
         <h4 class="mb-0 text-primary">Passengers List</h4>
         
         <div class="d-flex gap-2">
-            <!-- Secure Search Form (GET) -->
+            <!-- Secure Search Form using GET request -->
             <form method="get" action="{% url 'dashboard' %}" class="d-flex">
                 <input type="text" 
                        name="q" 
@@ -21,7 +21,7 @@
                 {% endif %}
             </form>
 
-            <!-- RBAC UI Control -->
+            <!-- Control de permission depending on the role -->
             {% if perms.flights.add_passenger %}
                 <a href="{% url 'passenger_create' %}" class="btn btn-success btn-sm">
                     + Add Passenger
@@ -66,14 +66,16 @@
                                 {% endif %}
                             </td>
                             
+                            <!-- Depending on the role can see or not -->
                             {% if perms.flights.change_passenger or perms.flights.delete_passenger %}
                                 <td class="text-end pe-4">
+                                    <!-- Depending on the role can have this button or not -->
                                     {% if perms.flights.change_passenger %}
                                         <a href="{% url 'passenger_update' passenger.pk %}" class="btn btn-outline-primary btn-sm">
                                             Edit
                                         </a>
                                     {% endif %}
-                                    
+                                    <!-- Depending on the role can have this button or not  -->
                                     {% if perms.flights.delete_passenger %}
                                         <form method="post" 
                                               action="{% url 'passenger_delete' passenger.pk %}" 
