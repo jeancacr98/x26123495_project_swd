@@ -131,4 +131,4 @@ This project was developed individually for the Secure Web Development module at
 - **[Bootstrap 5 (v5.3.2)](https://getbootstrap.com/):** Frontend CSS framework loaded with SRI checks.
 - **[Bandit (v1.9.4)](https://bandit.readthedocs.io/):** Static Application Security Testing (SAST) tool used to analyze the code of the project.
 - **[Postman (v12.38.5)](https://www.postman.com/):** API testing tool used to verify CSRF enforcement and unauthorized endpoint restrictions.
-- **[OWASP Top 10 (2021)](https://owasp.org/www-project-top-ten/):** Security standard used to identify and mitigate common web application vulnerabilities.
+- **[OWASP Top 10 (2025)](https://top10.owasp.org/2025/):** Security standard used to identify and mitigate common web application vulnerabilities.
